@@ -1,0 +1,47 @@
+table dim_prescriber
+	lineageTag: 620c04a9-5b00-4942-8803-2a50952bf7e8
+
+	column prescriber_npi
+		dataType: string
+		lineageTag: 58bcaab4-deec-4909-8c51-ac8114ba3f01
+		summarizeBy: none
+		sourceColumn: prescriber_npi
+
+		annotation SummarizationSetBy = Automatic
+
+	column prescriber_name
+		dataType: string
+		lineageTag: 80309ef2-9746-4693-bff2-835324b1bfd6
+		summarizeBy: none
+		sourceColumn: prescriber_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_organization
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e2e7afda-d4d4-4f7f-b489-a7d5c8d5d8ac
+		summarizeBy: none
+		sourceColumn: is_organization
+
+		annotation SummarizationSetBy = Automatic
+
+	column prescriber_city
+		dataType: string
+		lineageTag: d8a49764-b2a9-4caa-9183-067ba59278d9
+		summarizeBy: none
+		sourceColumn: prescriber_city
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_prescriber = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-42006b40-5576.cloud.databricks.com", "/sql/1.0/warehouses/ae6f7bfe24791770", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
+				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_prescriber_Table = gold_Schema{[Name="dim_prescriber",Kind="Table"]}[Data]
+				in
+				    dim_prescriber_Table
+

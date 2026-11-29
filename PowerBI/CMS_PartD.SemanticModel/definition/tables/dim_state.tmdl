@@ -1,0 +1,38 @@
+table dim_state
+	lineageTag: b393240d-3adc-42d5-8a00-f4389a8a73a5
+
+	column state_code
+		dataType: string
+		lineageTag: dd5ebca2-b56d-4045-989f-f308ce194739
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: 6d1c0bdc-3111-416c-9813-41a52a77858c
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_type
+		dataType: string
+		lineageTag: 18ea2be7-8944-4623-ab74-6680b87bfbec
+		summarizeBy: none
+		sourceColumn: area_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-42006b40-5576.cloud.databricks.com", "/sql/1.0/warehouses/ae6f7bfe24791770", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
+				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_state_Table = gold_Schema{[Name="dim_state",Kind="Table"]}[Data]
+				in
+				    dim_state_Table
+

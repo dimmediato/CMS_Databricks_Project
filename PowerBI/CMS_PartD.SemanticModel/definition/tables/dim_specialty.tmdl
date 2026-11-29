@@ -1,0 +1,30 @@
+table dim_specialty
+	lineageTag: ad211f94-4d93-4d1b-9190-bfdfe6e44e8b
+
+	column specialty
+		dataType: string
+		lineageTag: 94925f55-afa9-4f6f-97b4-75ec87b8f47f
+		summarizeBy: none
+		sourceColumn: specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	column specialty_group
+		dataType: string
+		lineageTag: 397b4431-b88f-47aa-ab40-c6f3075fda2c
+		summarizeBy: none
+		sourceColumn: specialty_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_specialty = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-42006b40-5576.cloud.databricks.com", "/sql/1.0/warehouses/ae6f7bfe24791770", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
+				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_specialty_Table = gold_Schema{[Name="dim_specialty",Kind="Table"]}[Data]
+				in
+				    dim_specialty_Table
+

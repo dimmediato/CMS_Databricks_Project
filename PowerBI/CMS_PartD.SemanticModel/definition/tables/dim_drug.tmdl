@@ -1,0 +1,39 @@
+table dim_drug
+	lineageTag: cb9dd34e-8ac4-4f3a-be65-212357e80b18
+
+	column drug_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 42cbac2f-2bbb-442c-8aec-378bc91c4a8b
+		summarizeBy: none
+		sourceColumn: drug_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_name
+		dataType: string
+		lineageTag: 0f411b3e-d239-449a-99b5-b45a522962c9
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column generic_name
+		dataType: string
+		lineageTag: d99c5534-bc83-4dc5-88f3-8168be6e87f7
+		summarizeBy: none
+		sourceColumn: generic_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_drug = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-42006b40-5576.cloud.databricks.com", "/sql/1.0/warehouses/ae6f7bfe24791770", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
+				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_drug_Table = gold_Schema{[Name="dim_drug",Kind="Table"]}[Data]
+				in
+				    dim_drug_Table
+
