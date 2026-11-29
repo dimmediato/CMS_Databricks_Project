@@ -3,10 +3,13 @@ table dim_drug
 
 	column drug_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 42cbac2f-2bbb-442c-8aec-378bc91c4a8b
 		summarizeBy: none
 		sourceColumn: drug_key
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

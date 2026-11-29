@@ -5,41 +5,55 @@ table fact_prescriber_drug
 		dataType: int64
 		formatString: 0
 		lineageTag: ecdaa22a-cfa6-4086-a775-079e26d53f35
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: data_year
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
 
 	column prescriber_npi
 		dataType: string
+		isHidden
 		lineageTag: b6a048f6-1c40-4b18-81b4-60220435a137
 		summarizeBy: none
 		sourceColumn: prescriber_npi
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column drug_key
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: f31ab84e-b922-4a25-bb2a-784c72f17a33
 		summarizeBy: none
 		sourceColumn: drug_key
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column state_code
 		dataType: string
+		isHidden
 		lineageTag: 06f7a090-4782-4b87-8ab6-7f06a1a03177
 		summarizeBy: none
 		sourceColumn: state_code
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column specialty
 		dataType: string
+		isHidden
 		lineageTag: 488e4887-dc31-4f47-bc98-350ea7b0ada6
 		summarizeBy: none
 		sourceColumn: specialty
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -50,13 +64,19 @@ table fact_prescriber_drug
 		summarizeBy: sum
 		sourceColumn: total_claims
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column total_30day_fills
-		dataType: double
+		dataType: decimal
 		lineageTag: dfc7bbe8-68a6-4118-9f76-054f0403914b
 		summarizeBy: sum
 		sourceColumn: total_30day_fills
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -69,13 +89,19 @@ table fact_prescriber_drug
 		summarizeBy: sum
 		sourceColumn: total_day_supply
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column total_drug_cost
-		dataType: double
+		dataType: decimal
 		lineageTag: bafce9cc-b3ad-4484-845c-5096a8ef223e
 		summarizeBy: sum
 		sourceColumn: total_drug_cost
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -88,6 +114,8 @@ table fact_prescriber_drug
 		summarizeBy: sum
 		sourceColumn: total_beneficiaries
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column beneficiaries_suppressed
@@ -96,6 +124,8 @@ table fact_prescriber_drug
 		lineageTag: 0e5092a3-ea65-4ba4-ba37-2fffc41ad47d
 		summarizeBy: none
 		sourceColumn: beneficiaries_suppressed
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -109,6 +139,8 @@ table fact_prescriber_drug
 				    fact_prescriber_drug_Table = gold_Schema{[Name="fact_prescriber_drug",Kind="Table"]}[Data]
 				in
 				    fact_prescriber_drug_Table
+
+	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table
 

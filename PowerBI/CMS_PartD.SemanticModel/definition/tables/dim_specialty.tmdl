@@ -17,6 +17,17 @@ table dim_specialty
 
 		annotation SummarizationSetBy = Automatic
 
+	hierarchy 'Specialty Hierarchy'
+		lineageTag: 86816475-5f36-4117-84d3-637064152db6
+
+		level specialty_group
+			lineageTag: de53c010-bcaf-4d2e-bcbb-3bdeb4a5d2fe
+			column: specialty_group
+
+		level specialty
+			lineageTag: 7021e143-42e7-4681-bc5d-da5f45498a66
+			column: specialty
+
 	partition dim_specialty = m
 		mode: import
 		source =

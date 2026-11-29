@@ -4,6 +4,7 @@ table dim_state
 	column state_code
 		dataType: string
 		lineageTag: dd5ebca2-b56d-4045-989f-f308ce194739
+		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -12,6 +13,7 @@ table dim_state
 	column state_name
 		dataType: string
 		lineageTag: 6d1c0bdc-3111-416c-9813-41a52a77858c
+		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: state_name
 
@@ -24,6 +26,17 @@ table dim_state
 		sourceColumn: area_type
 
 		annotation SummarizationSetBy = Automatic
+
+	hierarchy Geography
+		lineageTag: 0743a77b-83dc-4a73-844b-12364367b4fd
+
+		level area_type
+			lineageTag: 8386b536-dba1-44cd-8f27-0af112755a1f
+			column: area_type
+
+		level state_name
+			lineageTag: 9aa0da24-e855-40d9-83d7-5035aa367b6e
+			column: state_name
 
 	partition dim_state = m
 		mode: import
