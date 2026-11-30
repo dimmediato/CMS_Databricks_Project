@@ -5,6 +5,8 @@ table _Measures
 		formatString: \$#,0;(\$#,0);\$#,0
 		lineageTag: 396e966b-fe7f-41cc-842b-002df3f4db23
 
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
 	measure 'Total Claims' = SUM ( fact_prescriber_drug[total_claims] )
 		formatString: #,0
 		lineageTag: 68387566-a54f-4ed0-9dfb-1c6835a17ea9
@@ -30,6 +32,50 @@ table _Measures
 	measure Drugs = DISTINCTCOUNT ( fact_prescriber_drug[drug_key] )
 		formatString: #,0
 		lineageTag: 6e9a115b-e36d-4569-a4ba-2897d2631c1f
+
+	measure 'Dental Drug Cost' =
+			
+			CALCULATE ( [Total Drug Cost], dim_specialty[specialty_group] = "Dental" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 50ae1b3f-18e6-4a53-a3c3-5f991c83ee9f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '% of Drug Cost' =
+			
+			DIVIDE (
+			    [Total Drug Cost],
+			    CALCULATE ( [Total Drug Cost], REMOVEFILTERS ( dim_specialty ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c9cc6352-66f8-40bc-8781-0ee81c1d0627
+
+	measure 'Cost per Claim vs All Specialties' =
+			
+			VAR ThisCPC = [Cost per Claim]
+			VAR AllCPC  = CALCULATE ( [Cost per Claim], REMOVEFILTERS ( dim_specialty ) )
+			RETURN
+			    DIVIDE ( ThisCPC - AllCPC, AllCPC )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 92cab427-61d5-4d58-a85e-9199eaf9e28e
+
+	measure '% Rows Beneficiaries Suppressed' =
+			
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_prescriber_drug ), fact_prescriber_drug[beneficiaries_suppressed] = TRUE () ),
+			    COUNTROWS ( fact_prescriber_drug )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: cecacb8d-effe-4d15-9645-afc1d003349b
+
+	measure 'Drug Cost Rank' =
+			
+			IF (
+			    ISINSCOPE ( dim_drug[brand_name] ),
+			    RANKX ( ALLSELECTED ( dim_drug ), [Total Drug Cost], , DESC, DENSE )
+			)
+		formatString: 0
+		lineageTag: 461d5cf2-7eef-47dc-9f6f-2a3c9d0bf723
 
 	partition _Measures = m
 		mode: import

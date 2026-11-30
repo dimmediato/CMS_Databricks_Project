@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2d649345a27b4e98d7bd",
   "position": {
-    "x": 374.61532018961793,
-    "y": 209.94924538099465,
+    "x": 0,
+    "y": 0,
     "z": 0,
-    "height": 275.81567530444397,
-    "width": 893.31345583678115,
+    "height": 217.5,
+    "width": 1500,
     "tabOrder": 0
   },
   "visual": {
@@ -156,9 +156,94 @@
               },
               "queryRef": "_Measures.Cost per Claim",
               "nativeQueryRef": "Cost per Claim"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Dental Drug Cost"
+                }
+              },
+              "queryRef": "_Measures.Dental Drug Cost",
+              "nativeQueryRef": "Dental Drug Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% of Drug Cost"
+                }
+              },
+              "queryRef": "_Measures.% of Drug Cost",
+              "nativeQueryRef": "% of Drug Cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cost per Claim vs All Specialties"
+                }
+              },
+              "queryRef": "_Measures.Cost per Claim vs All Specialties",
+              "nativeQueryRef": "Cost per Claim vs All Specialties"
+            },
+            {
+              "field": {
+                "NativeVisualCalculation": {
+                  "Language": "dax",
+                  "Expression": "BLANK()",
+                  "Name": "Calculation"
+                }
+              },
+              "queryRef": "select",
+              "nativeQueryRef": "Calculation",
+              "hidden": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% Rows Beneficiaries Suppressed"
+                }
+              },
+              "queryRef": "_Measures.% Rows Beneficiaries Suppressed",
+              "nativeQueryRef": "% Rows Beneficiaries Suppressed"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Drugs"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "expansionStates": [
@@ -198,145 +283,5 @@
       }
     ],
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "8cbbba1289f1435a8aa7",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dim_specialty"
-                  }
-                },
-                "Hierarchy": "Specialty Hierarchy"
-              }
-            },
-            "Level": "specialty_group"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ba9e94474563957310da",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dim_specialty"
-                  }
-                },
-                "Hierarchy": "Specialty Hierarchy"
-              }
-            },
-            "Level": "specialty"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "63ec316d95c916a18a03",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Avg Days per Claim"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e8491fe22aecc9342153",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Drug Cost"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "50447cf90b2dc89251a3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Claims"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "458f8071c0a2dcfbbae5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total 30-Day Fills"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e633f63cec9e97385a28",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Prescribers"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "083a8239885c0ff617a1",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Drugs"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "225d0e82d1c05d9d7181",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Cost per Claim"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
