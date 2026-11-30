@@ -1,0 +1,45 @@
+table _Measures
+	lineageTag: ecee0063-d9cf-4dab-8d32-e4447b8ecc16
+
+	measure 'Total Drug Cost' = SUM ( fact_prescriber_drug[total_drug_cost] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 396e966b-fe7f-41cc-842b-002df3f4db23
+
+	measure 'Total Claims' = SUM ( fact_prescriber_drug[total_claims] )
+		formatString: #,0
+		lineageTag: 68387566-a54f-4ed0-9dfb-1c6835a17ea9
+
+	measure 'Total 30-Day Fills' = SUM ( fact_prescriber_drug[total_30day_fills] )
+		formatString: #,0.0
+		lineageTag: e5b798f6-4d65-40cc-8c8d-1d5f68d7ec5e
+
+	measure 'Cost per Claim' = DIVIDE ( [Total Drug Cost], [Total Claims] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ec168e39-da94-4de9-8a37-8a2821d90668
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Prescribers = DISTINCTCOUNT ( fact_prescriber_drug[prescriber_npi] )
+		formatString: #,0
+		lineageTag: f2c76984-5c07-4bfd-a8a5-9dd84837f1ab
+
+	measure 'Avg Days per Claim' = DIVIDE ( SUM ( fact_prescriber_drug[total_day_supply] ), [Total Claims] )
+		formatString: 0.0
+		lineageTag: 312e7c03-6785-43ec-86bd-c8f55cb7393a
+
+	measure Drugs = DISTINCTCOUNT ( fact_prescriber_drug[drug_key] )
+		formatString: #,0
+		lineageTag: 6e9a115b-e36d-4569-a4ba-2897d2631c1f
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

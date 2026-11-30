@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["dim_drug","dim_prescriber","dim_specialty","dim_state","fact_prescriber_drug"]
+annotation PBI_QueryOrder = ["dim_drug","dim_prescriber","dim_specialty","dim_state","fact_prescriber_drug","_Measures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -18,6 +18,7 @@ ref table dim_prescriber
 ref table dim_specialty
 ref table dim_state
 ref table fact_prescriber_drug
+ref table _Measures
 
 ref cultureInfo en-US
 

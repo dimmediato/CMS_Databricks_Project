@@ -59,6 +59,7 @@ table fact_prescriber_drug
 
 	column total_claims
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 10caa35e-50ac-494a-b3a2-e0a247a78349
 		summarizeBy: sum
@@ -70,6 +71,7 @@ table fact_prescriber_drug
 
 	column total_30day_fills
 		dataType: decimal
+		isHidden
 		lineageTag: dfc7bbe8-68a6-4118-9f76-054f0403914b
 		summarizeBy: sum
 		sourceColumn: total_30day_fills
@@ -84,6 +86,7 @@ table fact_prescriber_drug
 
 	column total_day_supply
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: f4e540c7-5eb8-4a98-ac02-fa3ba724911e
 		summarizeBy: sum
@@ -95,6 +98,7 @@ table fact_prescriber_drug
 
 	column total_drug_cost
 		dataType: decimal
+		isHidden
 		lineageTag: bafce9cc-b3ad-4484-845c-5096a8ef223e
 		summarizeBy: sum
 		sourceColumn: total_drug_cost
@@ -109,14 +113,15 @@ table fact_prescriber_drug
 
 	column total_beneficiaries
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: b4bcc174-b9ad-43ec-9ed1-3a90d213db91
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: total_beneficiaries
 
 		changedProperty = IsHidden
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column beneficiaries_suppressed
 		dataType: boolean
