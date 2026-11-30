@@ -138,7 +138,7 @@ table fact_prescriber_drug
 		mode: import
 		source =
 				let
-				    Source = DatabricksMultiCloud.Catalogs("dbc-42006b40-5576.cloud.databricks.com", "/sql/1.0/warehouses/ae6f7bfe24791770", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    Source = DatabricksMultiCloud.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
 				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
 				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
 				    fact_prescriber_drug_Table = gold_Schema{[Name="fact_prescriber_drug",Kind="Table"]}[Data]
@@ -148,4 +148,6 @@ table fact_prescriber_drug
 	changedProperty = IsHidden
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

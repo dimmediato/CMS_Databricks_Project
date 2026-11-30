@@ -38,10 +38,14 @@ table dim_prescriber
 		mode: import
 		source =
 				let
-				    Source = DatabricksMultiCloud.Catalogs("dbc-42006b40-5576.cloud.databricks.com", "/sql/1.0/warehouses/ae6f7bfe24791770", [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    Source = DatabricksMultiCloud.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
 				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
 				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
 				    dim_prescriber_Table = gold_Schema{[Name="dim_prescriber",Kind="Table"]}[Data]
 				in
 				    dim_prescriber_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
 

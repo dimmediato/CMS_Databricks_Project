@@ -1,0 +1,16 @@
+/// the hostname from the Source formula
+expression DatabricksHost = "dbc-42006b40-5576.cloud.databricks.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 28f95967-0177-4435-9462-2a75bc33ea14
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// the HTTP path
+expression DatabricksHttpPath = "/sql/1.0/warehouses/ae6f7bfe24791770" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: eb6fe79e-1830-4c08-9d04-0c3ede79baf3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

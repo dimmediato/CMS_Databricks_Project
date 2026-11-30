@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["dim_drug","dim_prescriber","dim_specialty","dim_state","fact_prescriber_drug","_Measures"]
+annotation PBI_QueryOrder = ["dim_drug","dim_prescriber","dim_specialty","dim_state","fact_prescriber_drug","_Measures","DatabricksHost","DatabricksHttpPath"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
