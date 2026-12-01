@@ -7,7 +7,7 @@
     "z": 0,
     "height": 195,
     "width": 340,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -90,23 +90,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "06322432981ac539d9a5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Drug Detail Title"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

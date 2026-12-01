@@ -7,7 +7,7 @@
     "z": 1000,
     "height": 947.5,
     "width": 1085,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -251,21 +251,8 @@
             }
           ]
         }
-      },
-      {
-        "name": "aa6273fbf8ca7b9abe13",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Claims"
-          }
-        },
-        "type": "Advanced"
       }
     ]
-  }
+  },
+  "isHidden": true
 }

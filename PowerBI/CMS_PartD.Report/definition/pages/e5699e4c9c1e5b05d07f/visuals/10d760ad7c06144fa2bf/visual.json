@@ -7,7 +7,7 @@
     "z": 2000,
     "height": 947.5,
     "width": 835,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -269,20 +269,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "ffae3d432af2dff423ea",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Drug Cost"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

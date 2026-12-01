@@ -4,10 +4,10 @@
   "position": {
     "x": 983,
     "y": 235,
-    "z": 1003,
+    "z": 4000,
     "height": 845,
     "width": 937,
-    "tabOrder": 4
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -71,37 +71,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e6a0bb263a3d88648614",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Claims"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "db8618ca1546222624e5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_specialty"
-              }
-            },
-            "Property": "Specialty"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

@@ -207,6 +207,19 @@
             }
           }
         }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6d881c63e47d38984533'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -214,7 +227,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "911c3cb64d5e802c9d63",
+        "name": "de7be1b610189e39e29c",
         "field": {
           "Measure": {
             "Expression": {
@@ -228,7 +241,7 @@
         "type": "Advanced"
       },
       {
-        "name": "7cbdf447cbce9238a339",
+        "name": "93bc51a0536e462f2457",
         "field": {
           "HierarchyLevel": {
             "Expression": {

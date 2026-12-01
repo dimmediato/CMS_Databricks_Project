@@ -149,6 +149,9 @@ table _Measures
 			        & IF ( NOT ISBLANK ( Generic ) && Generic <> Brand, " (" & Generic & ")" )
 		lineageTag: 09f3c8a7-0da5-49f1-973e-8f55e2c1b324
 
+	measure 'State Tooltip Title' = SELECTEDVALUE ( dim_state[state_name], "Multiple states" )
+		lineageTag: f085e471-41b9-4bbd-9254-17aa97d6293c
+
 	partition _Measures = m
 		mode: import
 		source =

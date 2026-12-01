@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 235,
-    "z": 1002,
+    "z": 3000,
     "height": 845,
     "width": 982.5,
-    "tabOrder": 3
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "tableEx",
@@ -145,117 +145,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7ea613f2108415756a16",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_prescriber"
-              }
-            },
-            "Property": "Prescriber Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "80a9cbab3ad008d9cf4f",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dim_specialty"
-                  }
-                },
-                "Hierarchy": "Specialty Hierarchy"
-              }
-            },
-            "Level": "Specialty"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b951414e7f7bb7d5ef62",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_prescriber"
-              }
-            },
-            "Property": "Prescriber City"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "87a3550bbb41af0deaf8",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dim_state"
-                  }
-                },
-                "Hierarchy": "Geography"
-              }
-            },
-            "Level": "State Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "038956465a1086364f3c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Claims"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "631ae8869a24da87d216",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Total Drug Cost"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "08eb555b3a668d9302dc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_prescriber"
-              }
-            },
-            "Property": "Prescriber NPI"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
