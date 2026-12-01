@@ -28,7 +28,7 @@
                       "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "state_name"
+                  "Level": "State Name"
                 }
               },
               "queryRef": "dim_state.Geography.state_name",
@@ -241,7 +241,7 @@
                 "Hierarchy": "Geography"
               }
             },
-            "Level": "state_name"
+            "Level": "State Name"
           }
         },
         "type": "Categorical"

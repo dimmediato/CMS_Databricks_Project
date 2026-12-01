@@ -28,7 +28,7 @@
                       "Hierarchy": "Specialty Hierarchy"
                     }
                   },
-                  "Level": "specialty"
+                  "Level": "Specialty"
                 }
               },
               "queryRef": "dim_specialty.Specialty Hierarchy.specialty",
@@ -126,7 +126,7 @@
                 "Hierarchy": "Specialty Hierarchy"
               }
             },
-            "Level": "specialty"
+            "Level": "Specialty"
           }
         },
         "type": "TopN",
@@ -164,7 +164,7 @@
                               "Hierarchy": "Specialty Hierarchy"
                             }
                           },
-                          "Level": "specialty"
+                          "Level": "Specialty"
                         },
                         "Name": "field"
                       }
@@ -213,7 +213,7 @@
                             "Hierarchy": "Specialty Hierarchy"
                           }
                         },
-                        "Level": "specialty"
+                        "Level": "Specialty"
                       }
                     }
                   ],

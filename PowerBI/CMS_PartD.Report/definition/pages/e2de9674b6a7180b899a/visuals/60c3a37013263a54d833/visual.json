@@ -1,0 +1,261 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "60c3a37013263a54d833",
+  "position": {
+    "x": 0,
+    "y": 235,
+    "z": 1002,
+    "height": 845,
+    "width": 982.5,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_prescriber"
+                    }
+                  },
+                  "Property": "Prescriber NPI"
+                }
+              },
+              "queryRef": "dim_prescriber.prescriber_npi",
+              "nativeQueryRef": "Prescriber NPI"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_prescriber"
+                    }
+                  },
+                  "Property": "Prescriber Name"
+                }
+              },
+              "queryRef": "dim_prescriber.prescriber_name",
+              "nativeQueryRef": "Prescriber Name"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_specialty"
+                        }
+                      },
+                      "Hierarchy": "Specialty Hierarchy"
+                    }
+                  },
+                  "Level": "Specialty"
+                }
+              },
+              "queryRef": "dim_specialty.Specialty Hierarchy.specialty",
+              "nativeQueryRef": "Specialty Hierarchy specialty"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_prescriber"
+                    }
+                  },
+                  "Property": "Prescriber City"
+                }
+              },
+              "queryRef": "dim_prescriber.prescriber_city",
+              "nativeQueryRef": "Prescriber City"
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_state"
+                        }
+                      },
+                      "Hierarchy": "Geography"
+                    }
+                  },
+                  "Level": "State Name"
+                }
+              },
+              "queryRef": "dim_state.Geography.state_name",
+              "nativeQueryRef": "Geography state_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Claims"
+                }
+              },
+              "queryRef": "_Measures.Total Claims",
+              "nativeQueryRef": "Total Claims"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Drug Cost"
+                }
+              },
+              "queryRef": "_Measures.Total Drug Cost",
+              "nativeQueryRef": "Total Drug Cost"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Total Claims"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7ea613f2108415756a16",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_prescriber"
+              }
+            },
+            "Property": "Prescriber Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "80a9cbab3ad008d9cf4f",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_specialty"
+                  }
+                },
+                "Hierarchy": "Specialty Hierarchy"
+              }
+            },
+            "Level": "Specialty"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b951414e7f7bb7d5ef62",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_prescriber"
+              }
+            },
+            "Property": "Prescriber City"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "87a3550bbb41af0deaf8",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_state"
+                  }
+                },
+                "Hierarchy": "Geography"
+              }
+            },
+            "Level": "State Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "038956465a1086364f3c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Claims"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "631ae8869a24da87d216",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Drug Cost"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "08eb555b3a668d9302dc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_prescriber"
+              }
+            },
+            "Property": "Prescriber NPI"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

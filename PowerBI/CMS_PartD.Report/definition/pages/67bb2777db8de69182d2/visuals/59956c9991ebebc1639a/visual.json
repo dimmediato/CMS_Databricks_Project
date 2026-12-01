@@ -23,7 +23,7 @@
                       "Entity": "dim_drug"
                     }
                   },
-                  "Property": "brand_name"
+                  "Property": "Brand Name"
                 }
               },
               "queryRef": "dim_drug.brand_name",

@@ -131,6 +131,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "Area Type",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {

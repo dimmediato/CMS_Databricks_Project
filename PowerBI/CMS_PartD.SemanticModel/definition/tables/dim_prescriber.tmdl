@@ -1,19 +1,19 @@
 table dim_prescriber
 	lineageTag: 620c04a9-5b00-4942-8803-2a50952bf7e8
 
-	column prescriber_npi
+	column 'Prescriber NPI'
 		dataType: string
 		lineageTag: 58bcaab4-deec-4909-8c51-ac8114ba3f01
 		summarizeBy: none
-		sourceColumn: prescriber_npi
+		sourceColumn: Prescriber NPI
 
 		annotation SummarizationSetBy = Automatic
 
-	column prescriber_name
+	column 'Prescriber Name'
 		dataType: string
 		lineageTag: 80309ef2-9746-4693-bff2-835324b1bfd6
 		summarizeBy: none
-		sourceColumn: prescriber_name
+		sourceColumn: Prescriber Name
 
 		annotation SummarizationSetBy = Automatic
 
@@ -26,11 +26,11 @@ table dim_prescriber
 
 		annotation SummarizationSetBy = Automatic
 
-	column prescriber_city
+	column 'Prescriber City'
 		dataType: string
 		lineageTag: d8a49764-b2a9-4caa-9183-067ba59278d9
 		summarizeBy: none
-		sourceColumn: prescriber_city
+		sourceColumn: Prescriber City
 
 		annotation SummarizationSetBy = Automatic
 
@@ -41,9 +41,10 @@ table dim_prescriber
 				    Source = DatabricksMultiCloud.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
 				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
 				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
-				    dim_prescriber_Table = gold_Schema{[Name="dim_prescriber",Kind="Table"]}[Data]
+				    dim_prescriber_Table = gold_Schema{[Name="dim_prescriber",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dim_prescriber_Table,{{"prescriber_name", "Prescriber Name"}, {"prescriber_city", "Prescriber City"}, {"prescriber_npi", "Prescriber NPI"}})
 				in
-				    dim_prescriber_Table
+				    #"Renamed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 

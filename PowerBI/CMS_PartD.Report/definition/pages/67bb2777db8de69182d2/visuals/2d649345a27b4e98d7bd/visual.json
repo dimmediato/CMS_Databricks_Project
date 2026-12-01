@@ -48,7 +48,7 @@
                       "Hierarchy": "Specialty Hierarchy"
                     }
                   },
-                  "Level": "specialty"
+                  "Level": "Specialty"
                 }
               },
               "queryRef": "dim_specialty.Specialty Hierarchy.specialty",
@@ -265,7 +265,7 @@
                       "Entity": "dim_specialty"
                     }
                   },
-                  "Property": "specialty_group"
+                  "Property": "Specialty Group"
                 }
               }
             ],

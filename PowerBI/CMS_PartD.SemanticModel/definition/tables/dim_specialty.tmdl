@@ -1,19 +1,19 @@
 table dim_specialty
 	lineageTag: ad211f94-4d93-4d1b-9190-bfdfe6e44e8b
 
-	column specialty
+	column Specialty
 		dataType: string
 		lineageTag: 94925f55-afa9-4f6f-97b4-75ec87b8f47f
 		summarizeBy: none
-		sourceColumn: specialty
+		sourceColumn: Specialty
 
 		annotation SummarizationSetBy = Automatic
 
-	column specialty_group
+	column 'Specialty Group'
 		dataType: string
 		lineageTag: 397b4431-b88f-47aa-ab40-c6f3075fda2c
 		summarizeBy: none
-		sourceColumn: specialty_group
+		sourceColumn: Specialty Group
 
 		annotation SummarizationSetBy = Automatic
 
@@ -22,11 +22,11 @@ table dim_specialty
 
 		level 'Specialty Group'
 			lineageTag: de53c010-bcaf-4d2e-bcbb-3bdeb4a5d2fe
-			column: specialty_group
+			column: 'Specialty Group'
 
-		level specialty
+		level Specialty
 			lineageTag: 7021e143-42e7-4681-bc5d-da5f45498a66
-			column: specialty
+			column: Specialty
 
 	partition dim_specialty = m
 		mode: import
@@ -35,9 +35,10 @@ table dim_specialty
 				    Source = DatabricksMultiCloud.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
 				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
 				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
-				    dim_specialty_Table = gold_Schema{[Name="dim_specialty",Kind="Table"]}[Data]
+				    dim_specialty_Table = gold_Schema{[Name="dim_specialty",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dim_specialty_Table,{{"specialty", "Specialty"}, {"specialty_group", "Specialty Group"}})
 				in
-				    dim_specialty_Table
+				    #"Renamed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 

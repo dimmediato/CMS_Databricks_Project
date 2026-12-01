@@ -4,11 +4,11 @@ relationship AutoDetected_fb72410c-08f1-4cd9-9e2c-bb5d5045f163
 
 relationship AutoDetected_27cbfc64-be92-4386-8a65-b8fa93db2c15
 	fromColumn: fact_prescriber_drug.prescriber_npi
-	toColumn: dim_prescriber.prescriber_npi
+	toColumn: dim_prescriber.'Prescriber NPI'
 
 relationship AutoDetected_a95ef6c4-014d-47ae-85e8-fc424186836d
 	fromColumn: fact_prescriber_drug.specialty
-	toColumn: dim_specialty.specialty
+	toColumn: dim_specialty.Specialty
 
 relationship AutoDetected_e4c8279e-bea5-4022-b3a9-c0a1a8310326
 	fromColumn: fact_prescriber_drug.state_code

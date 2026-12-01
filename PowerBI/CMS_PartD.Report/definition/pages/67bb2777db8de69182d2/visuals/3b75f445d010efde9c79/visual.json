@@ -23,7 +23,7 @@
                       "Entity": "dim_specialty"
                     }
                   },
-                  "Property": "specialty_group"
+                  "Property": "Specialty Group"
                 }
               },
               "queryRef": "dim_specialty.specialty_group",

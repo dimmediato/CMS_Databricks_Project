@@ -13,11 +13,11 @@ table dim_drug
 
 		annotation SummarizationSetBy = Automatic
 
-	column brand_name
+	column 'Brand Name'
 		dataType: string
 		lineageTag: 0f411b3e-d239-449a-99b5-b45a522962c9
 		summarizeBy: none
-		sourceColumn: brand_name
+		sourceColumn: Brand Name
 
 		annotation SummarizationSetBy = Automatic
 
@@ -36,9 +36,10 @@ table dim_drug
 				    Source = DatabricksMultiCloud.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
 				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
 				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
-				    dim_drug_Table = gold_Schema{[Name="dim_drug",Kind="Table"]}[Data]
+				    dim_drug_Table = gold_Schema{[Name="dim_drug",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dim_drug_Table,{{"brand_name", "Brand Name"}})
 				in
-				    dim_drug_Table
+				    #"Renamed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 

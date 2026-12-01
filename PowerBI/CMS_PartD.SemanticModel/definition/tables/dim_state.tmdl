@@ -34,7 +34,7 @@ table dim_state
 			lineageTag: 8386b536-dba1-44cd-8f27-0af112755a1f
 			column: 'Area Type'
 
-		level state_name
+		level 'State Name'
 			lineageTag: 9aa0da24-e855-40d9-83d7-5035aa367b6e
 			column: state_name
 
