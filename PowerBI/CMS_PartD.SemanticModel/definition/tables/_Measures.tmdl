@@ -2,13 +2,13 @@ table _Measures
 	lineageTag: ecee0063-d9cf-4dab-8d32-e4447b8ecc16
 
 	measure 'Total Drug Cost' = SUM ( fact_prescriber_drug[total_drug_cost] )
-		formatString: \$#,0;(\$#,0);\$#,0
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		lineageTag: 396e966b-fe7f-41cc-842b-002df3f4db23
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Total Claims' = SUM ( fact_prescriber_drug[total_claims] )
-		formatString: #,0
+		formatString: #,0.00
 		lineageTag: 68387566-a54f-4ed0-9dfb-1c6835a17ea9
 
 	measure 'Total 30-Day Fills' = SUM ( fact_prescriber_drug[total_30day_fills] )
@@ -22,7 +22,7 @@ table _Measures
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure Prescribers = DISTINCTCOUNT ( fact_prescriber_drug[prescriber_npi] )
-		formatString: #,0
+		formatString: #,0.00
 		lineageTag: f2c76984-5c07-4bfd-a8a5-9dd84837f1ab
 
 	measure 'Avg Days per Claim' = DIVIDE ( SUM ( fact_prescriber_drug[total_day_supply] ), [Total Claims] )
@@ -76,6 +76,65 @@ table _Measures
 			)
 		formatString: 0
 		lineageTag: 461d5cf2-7eef-47dc-9f6f-2a3c9d0bf723
+
+	measure Measure
+		lineageTag: 69718f19-e73f-45cb-ad26-9ca85a3cd494
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Map Range Label' =
+			
+			VAR Lo = MINX ( VALUES ( dim_state[state_name] ), [Cost per Claim] )
+			VAR Hi = MAXX ( VALUES ( dim_state[state_name] ), [Cost per Claim] )
+			RETURN
+			    "Lighter " & FORMAT ( Lo, "$#,0" ) & "  →  darker " & FORMAT ( Hi, "$#,0" ) & " per claim"
+		lineageTag: a25df82e-508c-4afa-9aa2-dff45f950ff3
+
+	measure 'Top 10 Drugs Label' =
+			
+			VAR Top10Brands =
+			    TOPN ( 10, ALL ( dim_drug[brand_name] ), [Total Drug Cost], DESC )
+			VAR Top10Cost = CALCULATE ( [Total Drug Cost], Top10Brands )
+			VAR AllCost   = CALCULATE ( [Total Drug Cost], REMOVEFILTERS ( dim_drug ) )
+			VAR Top10Txt =
+			    SWITCH ( TRUE (),
+			        Top10Cost >= 1e9, FORMAT ( Top10Cost / 1e9, "$#,0.0" ) & "bn",
+			        Top10Cost >= 1e6, FORMAT ( Top10Cost / 1e6, "$#,0.0" ) & "M",
+			        FORMAT ( Top10Cost, "$#,0" )
+			    )
+			VAR AllTxt =
+			    SWITCH ( TRUE (),
+			        AllCost >= 1e9, FORMAT ( AllCost / 1e9, "$#,0.0" ) & "bn",
+			        AllCost >= 1e6, FORMAT ( AllCost / 1e6, "$#,0.0" ) & "M",
+			        FORMAT ( AllCost, "$#,0" )
+			    )
+			RETURN
+			    "These 10 Drugs: " & Top10Txt & " of " & AllTxt
+			        & " (" & FORMAT ( DIVIDE ( Top10Cost, AllCost ), "0%" ) & ")"
+		lineageTag: d308b243-5a43-4545-8865-7b45e2a35e3d
+
+	measure 'Top 10 Specialties Label' =
+			
+			VAR Top10Brands =
+			    TOPN ( 10, ALL ( dim_specialty[Specialty] ), [Total Drug Cost], DESC )
+			VAR Top10Cost = CALCULATE ( [Total Drug Cost], Top10Brands )
+			VAR AllCost   = CALCULATE ( [Total Drug Cost], REMOVEFILTERS ( dim_specialty ) )
+			VAR Top10Txt =
+			    SWITCH ( TRUE (),
+			        Top10Cost >= 1e9, FORMAT ( Top10Cost / 1e9, "$#,0.0" ) & "bn",
+			        Top10Cost >= 1e6, FORMAT ( Top10Cost / 1e6, "$#,0.0" ) & "M",
+			        FORMAT ( Top10Cost, "$#,0" )
+			    )
+			VAR AllTxt =
+			    SWITCH ( TRUE (),
+			        AllCost >= 1e9, FORMAT ( AllCost / 1e9, "$#,0.0" ) & "bn",
+			        AllCost >= 1e6, FORMAT ( AllCost / 1e6, "$#,0.0" ) & "M",
+			        FORMAT ( AllCost, "$#,0" )
+			    )
+			RETURN
+			    "These 10 Specialties: " & Top10Txt & " of " & AllTxt
+			        & " (" & FORMAT ( DIVIDE ( Top10Cost, AllCost ), "0%" ) & ")"
+		lineageTag: b11f12f7-d3cc-4254-9f20-74cb6c655ba7
 
 	partition _Measures = m
 		mode: import

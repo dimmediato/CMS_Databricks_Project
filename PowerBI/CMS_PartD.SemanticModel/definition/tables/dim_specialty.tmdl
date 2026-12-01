@@ -20,7 +20,7 @@ table dim_specialty
 	hierarchy 'Specialty Hierarchy'
 		lineageTag: 86816475-5f36-4117-84d3-637064152db6
 
-		level specialty_group
+		level 'Specialty Group'
 			lineageTag: de53c010-bcaf-4d2e-bcbb-3bdeb4a5d2fe
 			column: specialty_group
 

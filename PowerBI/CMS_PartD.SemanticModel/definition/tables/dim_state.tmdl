@@ -19,20 +19,20 @@ table dim_state
 
 		annotation SummarizationSetBy = Automatic
 
-	column area_type
+	column 'Area Type'
 		dataType: string
 		lineageTag: 18ea2be7-8944-4623-ab74-6680b87bfbec
 		summarizeBy: none
-		sourceColumn: area_type
+		sourceColumn: Area Type
 
 		annotation SummarizationSetBy = Automatic
 
 	hierarchy Geography
 		lineageTag: 0743a77b-83dc-4a73-844b-12364367b4fd
 
-		level area_type
+		level 'Area Type'
 			lineageTag: 8386b536-dba1-44cd-8f27-0af112755a1f
-			column: area_type
+			column: 'Area Type'
 
 		level state_name
 			lineageTag: 9aa0da24-e855-40d9-83d7-5035aa367b6e
@@ -45,9 +45,10 @@ table dim_state
 				    Source = DatabricksMultiCloud.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
 				    cms_Database = Source{[Name="cms",Kind="Database"]}[Data],
 				    gold_Schema = cms_Database{[Name="gold",Kind="Schema"]}[Data],
-				    dim_state_Table = gold_Schema{[Name="dim_state",Kind="Table"]}[Data]
+				    dim_state_Table = gold_Schema{[Name="dim_state",Kind="Table"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(dim_state_Table,{{"area_type", "Area Type"}})
 				in
-				    dim_state_Table
+				    #"Renamed Columns"
 
 	annotation PBI_NavigationStepName = Navigation
 
