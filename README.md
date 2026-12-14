@@ -104,11 +104,21 @@ Each check is an `assert`, so a failure stops the run.
 - **A NULL specialty created an empty lookup entry**, since `SELECT DISTINCT` keeps NULL as a value and a NULL key never joins. Silver now fills it with `'Not Reported'`.
 - **Some FIPS codes aren't numeric** (`9A` through `9E`), so `state_fips` stays a string.
 
+## What the report shows
+
+The Power BI report in `PowerBI/` reads the gold schema in Import mode and reconciles to Databricks to the cent ($226,740,902,130.59). The money columns use Power BI's fixed-decimal type so the sum stays exact.
+
+- **Spending is concentrated.** 10 of 3,159 drugs account for 34% of spending in the 50 states and DC ($75.2bn of $223.5bn). The top 10 of 183 specialties account for 78%.
+- **Nurse practitioners are the largest prescribing specialty by cost** (about $37bn), ahead of internal medicine and family practice.
+- **Volume and price are different stories.** Eliquis leads total cost at a relatively low cost per claim. Revlimid costs about $17K per claim.
+- **Dental prescribing is short and cheap:** 8.4 days and $4.55 per claim, against 52.7 days and $154 for all other specialties. The largest dental drug costs are antibiotics (amoxicillin first) and opioid combinations.
+- **Cost per claim by state** ranges from about $106 to $204.
+
 ---
 
 ## Next
 
-- Connect Power BI to the gold schema.
+- Security and performance
 - Extend the bronze loader to ingest multiple data years.
 
 **Sources:**
