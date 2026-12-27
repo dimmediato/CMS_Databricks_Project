@@ -1,126 +1,45 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "e5699e4c9c1e5b05d07f",
-  "displayName": "Dental",
+  "displayName": "Dental vs Other",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "76fbe7fbdf5643d273bc",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dim_specialty"
-                  }
-                },
-                "Hierarchy": "Specialty Hierarchy"
-              }
-            },
-            "Level": "Specialty Group"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "dim_specialty",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Specialty Group"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Dental'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              },
-              "Annotations": {
-                "filterExpressionMetadata": {
-                  "expressions": [
-                    {
-                      "HierarchyLevel": {
-                        "Expression": {
-                          "Hierarchy": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "dim_specialty"
-                              }
-                            },
-                            "Hierarchy": "Specialty Hierarchy"
-                          }
-                        },
-                        "Level": "Specialty Group"
-                      }
-                    }
-                  ],
-                  "decomposedIdentities": {
-                    "values": [
-                      [
-                        {
-                          "0": [
-                            {
-                              "Literal": {
-                                "Value": "'Dental'"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    ],
-                    "columns": [
-                      {
-                        "value": {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "dim_specialty"
-                              }
-                            },
-                            "Property": "Specialty Group"
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "valueMap": [
-                    {
-                      "0": "Dental"
-                    }
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
-  }
+  "visualInteractions": [
+    {
+      "source": "c27e8579193894ee10ea",
+      "target": "0f4ed1097d32c48352ed",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ddfea0121ec8db407b9f",
+      "target": "0f4ed1097d32c48352ed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cad54ca7c54d08da3409",
+      "target": "0f4ed1097d32c48352ed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ddfea0121ec8db407b9f",
+      "target": "c27e8579193894ee10ea",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c27e8579193894ee10ea",
+      "target": "ddfea0121ec8db407b9f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c27e8579193894ee10ea",
+      "target": "10d760ad7c06144fa2bf",
+      "type": "DataFilter"
+    },
+    {
+      "source": "c27e8579193894ee10ea",
+      "target": "7de51ca183d85e327005",
+      "type": "DataFilter"
+    }
+  ]
 }

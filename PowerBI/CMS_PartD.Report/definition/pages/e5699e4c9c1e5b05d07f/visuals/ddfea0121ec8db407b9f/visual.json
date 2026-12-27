@@ -3,17 +3,36 @@
   "name": "ddfea0121ec8db407b9f",
   "position": {
     "x": 0,
-    "y": 50,
+    "y": 0,
     "z": 0,
-    "height": 82.5,
-    "width": 1920,
+    "height": 224.35752692674919,
+    "width": 1261.7537982210756,
     "tabOrder": 0
   },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Data": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_specialty"
+                    }
+                  },
+                  "Property": "Specialty Group"
+                }
+              },
+              "queryRef": "dim_specialty.Specialty Group",
+              "nativeQueryRef": "Specialty Group",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
           "projections": [
             {
               "field": {
@@ -90,85 +109,134 @@
       }
     },
     "objects": {
-      "cartesianTrendVisual": [
+      "subTotals": [
         {
           "properties": {
-            "showDataLabels": {
+            "columnSubtotals": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "showYAxis": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "dataLabelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            },
-            "valueAxisPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "value": [
+      "values": [
         {
           "properties": {
-            "labelPrecision": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "12D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Prescribers"
           }
-        },
+        }
+      ],
+      "grid": [
         {
           "properties": {
-            "labelPrecision": {
+            "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "12D"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Total Claims"
-          }
-        },
-        {
-          "properties": {
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Total Drug Cost"
           }
         }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fccbd8906185b0471a8a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Drug Cost"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f576645c453338264748",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Claims"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "df3956f1e845e9915d33",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Cost per Claim"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0c28ab11c07b0049c0e0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Days per Claim"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "03326334b64aea9807cc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Prescribers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9648e00912a346905172",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_specialty"
+              }
+            },
+            "Property": "Specialty Group"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cad54ca7c54d08da3409",
   "position": {
-    "x": 835,
-    "y": 132.5,
+    "x": 835.680329653763,
+    "y": 195.54096383524012,
     "z": 3000,
-    "height": 947.5,
-    "width": 1085,
+    "height": 885.08015209635,
+    "width": 1084.7377678018056,
     "tabOrder": 3000
   },
   "visual": {
@@ -97,6 +97,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Total Claims"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -106,7 +123,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "12D"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "defaultColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
                 }
               }
             }
@@ -119,7 +150,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "12D"
                 }
               }
             }
@@ -175,7 +206,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "12D"
                 }
               }
             }
@@ -188,7 +219,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "15D"
                 }
               }
             }
@@ -197,5 +228,84 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b2868646125c5758794c",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_specialty"
+                  }
+                },
+                "Hierarchy": "Specialty Hierarchy"
+              }
+            },
+            "Level": "Specialty"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "17d30842b08ba92e4c60",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Prescribers"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1cff4e65c408380a0d23",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Claims"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6ea96eac05d07cc42537",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Cost per Claim"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "67f94856849c996e35e8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Days per Claim"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

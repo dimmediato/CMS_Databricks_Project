@@ -612,12 +612,6 @@
               }
             }
           },
-          "fdf53f71396a4772bf37": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
           "0f4ed1097d32c48352ed": {
             "filters": {
               "byExpr": [

@@ -152,6 +152,15 @@ table _Measures
 	measure 'State Tooltip Title' = SELECTEDVALUE ( dim_state[state_name], "Multiple states" )
 		lineageTag: f085e471-41b9-4bbd-9254-17aa97d6293c
 
+	measure 'Group Page Title' =
+			
+			IF (
+			    SELECTEDVALUE ( dim_specialty[Specialty Group] ) = "Other",
+			    "Non-Dental Prescribing, 2024",
+			    "Dental Prescribing, 2024"
+			)
+		lineageTag: ec390891-2bfa-4fc7-9db6-1594083f830e
+
 	partition _Measures = m
 		mode: import
 		source =
