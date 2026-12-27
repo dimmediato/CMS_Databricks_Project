@@ -1,0 +1,11 @@
+EVALUATE
+TOPN (
+    10,
+    SUMMARIZECOLUMNS (
+        dim_state[state_name],
+        "CPC", [Cost per Claim],
+        "Claims", [Total Claims]
+    ),
+    [CPC], DESC
+)
+ORDER BY [CPC] DESC

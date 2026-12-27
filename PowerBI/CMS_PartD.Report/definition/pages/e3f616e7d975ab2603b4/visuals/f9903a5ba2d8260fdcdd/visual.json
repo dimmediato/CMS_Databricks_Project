@@ -75,5 +75,28 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "672cb0d29d552d8b51d0",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_specialty"
+                  }
+                },
+                "Hierarchy": "Specialty Hierarchy"
+              }
+            },
+            "Level": "Specialty Group"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

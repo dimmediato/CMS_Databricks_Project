@@ -115,5 +115,65 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b9137f3a2d9581512e45",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Drug Cost"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e83abae40d62289cc0b0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Claims"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cdca3edc8e4bab859e44",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Cost per Claim"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ff2f077dbac606044688",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Prescribers"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

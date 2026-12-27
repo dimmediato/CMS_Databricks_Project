@@ -269,6 +269,20 @@
             }
           ]
         }
+      },
+      {
+        "name": "84c4ac135594ab50d0c6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Drug Cost"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

@@ -1,0 +1,7 @@
+role Texas
+	modelPermission: read
+
+	tablePermission dim_state = [state_name] == "Texas"
+
+	annotation PBI_Id = f55c9e3ca5ca4fc5ac021d688537ee1f
+

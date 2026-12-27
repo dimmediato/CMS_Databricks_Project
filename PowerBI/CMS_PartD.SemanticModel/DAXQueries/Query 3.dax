@@ -1,0 +1,56 @@
+DEFINE
+	VAR __SQDS0FilterTable = 
+		TREATAS({"State"}, 'dim_state'[Area Type])
+
+	VAR __SQDS0Core = 
+		SUMMARIZECOLUMNS(
+			'dim_drug'[Brand Name],
+			__SQDS0FilterTable,
+			"Total_Drug_Cost", '_Measures'[Total Drug Cost]
+		)
+
+	VAR __SQDS0BodyLimited = 
+		TOPN(10, __SQDS0Core, [Total_Drug_Cost], 0)
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			'dim_drug'[Brand Name],
+			__SQDS0BodyLimited,
+			__SQDS0FilterTable,
+			"Total_Drug_Cost", '_Measures'[Total Drug Cost],
+			"Cost_per_Claim", IGNORE('_Measures'[Cost per Claim])
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(1001, __DS0Core, [Total_Drug_Cost], 0, 'dim_drug'[Brand Name], 1)
+
+	VAR __FullOuterCrossJoinTableDS0_0 = 
+		SUMMARIZECOLUMNS(
+			__SQDS0BodyLimited,
+			__SQDS0FilterTable,
+			"Top_10_Drugs_Label", IGNORE('_Measures'[Top 10 Drugs Label])
+		)
+
+	VAR __FullOuterCrossJoinTableDS0_1 = 
+		GROUPBY(
+			__DS0Core,
+			"MinCost_per_Claim", MINX(CURRENTGROUP(), [Cost_per_Claim]),
+			"MaxCost_per_Claim", MAXX(CURRENTGROUP(), [Cost_per_Claim])
+		)
+
+EVALUATE
+	GENERATEALL(
+		KEEPFILTERS(ROW(
+			"Placeholder", BLANK()
+		)),
+		GENERATEALL(
+			KEEPFILTERS(__FullOuterCrossJoinTableDS0_0),
+			__FullOuterCrossJoinTableDS0_1
+		)
+	)
+
+EVALUATE
+	__DS0PrimaryWindowed
+
+ORDER BY
+	[Total_Drug_Cost] DESC, 'dim_drug'[Brand Name]

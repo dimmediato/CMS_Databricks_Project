@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["dim_drug","dim_prescriber","dim_specialty","dim_state","fact_prescriber_drug","_Measures","DatabricksHost","DatabricksHttpPath"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
 ref table dim_drug
 ref table dim_prescriber
@@ -19,6 +19,8 @@ ref table dim_specialty
 ref table dim_state
 ref table fact_prescriber_drug
 ref table _Measures
+
+ref role Texas
 
 ref cultureInfo en-US
 
