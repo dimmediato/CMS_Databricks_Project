@@ -223,42 +223,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9d78be7f0d71eec92157",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dim_state"
-                  }
-                },
-                "Hierarchy": "Geography"
-              }
-            },
-            "Level": "State Name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8ad8a3e8b2014e41a462",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Cost per Claim"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

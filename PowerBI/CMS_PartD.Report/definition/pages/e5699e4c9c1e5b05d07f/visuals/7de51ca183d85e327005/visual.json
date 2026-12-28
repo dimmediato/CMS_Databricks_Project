@@ -52,23 +52,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "98c794df1ac33c3695b8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Group Page Title"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

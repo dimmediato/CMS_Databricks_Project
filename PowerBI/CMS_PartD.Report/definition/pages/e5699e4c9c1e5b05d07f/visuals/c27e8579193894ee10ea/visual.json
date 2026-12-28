@@ -187,23 +187,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ac80df6604c41c395ae1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_specialty"
-              }
-            },
-            "Property": "Specialty Group"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

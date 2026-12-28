@@ -8,10 +8,8 @@ table _Measures
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Total Claims' = SUM ( fact_prescriber_drug[total_claims] )
-		formatString: #,0
+		formatString: #,0.00
 		lineageTag: 68387566-a54f-4ed0-9dfb-1c6835a17ea9
-
-		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Total 30-Day Fills' = SUM ( fact_prescriber_drug[total_30day_fills] )
 		formatString: #,0.0
@@ -24,10 +22,8 @@ table _Measures
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure Prescribers = DISTINCTCOUNT ( fact_prescriber_drug[prescriber_npi] )
-		formatString: #,0
+		formatString: #,0.00
 		lineageTag: f2c76984-5c07-4bfd-a8a5-9dd84837f1ab
-
-		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Avg Days per Claim' = DIVIDE ( SUM ( fact_prescriber_drug[total_day_supply] ), [Total Claims] )
 		formatString: 0.0
@@ -80,11 +76,6 @@ table _Measures
 			)
 		formatString: 0
 		lineageTag: 461d5cf2-7eef-47dc-9f6f-2a3c9d0bf723
-
-	measure Measure
-		lineageTag: 69718f19-e73f-45cb-ad26-9ca85a3cd494
-
-		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
 
 	measure 'Map Range Label' =
 			
